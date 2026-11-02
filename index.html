@@ -160,6 +160,23 @@ dialog::backdrop{background:rgba(15,15,18,.42)}
 .hr .am{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
 .hr .ac{display:flex;gap:4px}
 .empty{color:var(--tx3);text-align:center;padding:40px 0}
+.htabs{display:flex;gap:2px;background:var(--hover);border-radius:8px;padding:3px;margin-bottom:10px}
+.htabs button{flex:1;border:0;background:none;padding:7px 12px;border-radius:6px;font:inherit;font-weight:500;color:var(--tx2);cursor:pointer}
+.htabs button.on{background:var(--panel);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.htabs small{color:var(--tx3);font-weight:400;margin-left:4px}
+.hsync{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;color:var(--tx2);background:var(--hover);border-radius:8px;padding:9px 11px;margin-bottom:6px}
+.hsync svg{width:16px;height:16px;flex:none;margin-top:1px}
+.hsync b{font-weight:600;color:var(--tx)}
+.hd{font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;padding:14px 4px 2px}
+.cl{display:inline-flex;align-items:center;gap:3px;vertical-align:-1px}
+.cl svg{width:12px;height:12px}
+.cl.ok{color:var(--ok)}
+.ss{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--tx3);white-space:nowrap;padding:0 8px;cursor:pointer}
+.ss svg{width:15px;height:15px;flex:none}
+.ss.ok svg{color:var(--ok)}
+.ss.err{color:var(--warn)}
+.ss.wait svg{animation:ssp 1.2s ease-in-out infinite}
+@keyframes ssp{50%{opacity:.35}}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#18181b;color:#fff;padding:10px 14px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s;display:flex;gap:14px;align-items:center;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{background:none;border:0;color:#93b4ff;font-weight:600;padding:0}
@@ -169,6 +186,7 @@ dialog::backdrop{background:rgba(15,15,18,.42)}
 #pstyle{display:none}
 
 @media (max-width:1100px){main{grid-template-columns:390px minmax(0,1fr)}.brand small{display:none}}
+@media (max-width:860px){.ss span{display:none}.ss{padding:0 4px}}
 @media (max-width:860px){
  .app{grid-template-rows:52px 1fr 54px}
  main{grid-template-columns:minmax(0,1fr)}
@@ -379,6 +397,7 @@ dialog::backdrop{background:rgba(15,15,18,.42)}
  <header class="top">
   <div class="brand"><svg width="22" height="22" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M10 7h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z" fill="var(--panel)"/><path d="M13 12h6M13 15.5h6M13 19h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Struk <small>Nota & bukti transaksi</small></div>
   <div class="sp"></div>
+  <span class="ss" id="sSync" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1 0 8.5z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></svg><span>Tersimpan</span></span>
   <button class="btn ghost" id="bNew" title="Nomor berikutnya, tanggal sekarang, daftar barang dikosongkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Struk baru</span></button>
   <button class="btn ghost" id="bHist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span class="lbl">Riwayat</span></button>
   <span class="vsep"></span>
@@ -411,7 +430,7 @@ dialog::backdrop{background:rgba(15,15,18,.42)}
 <input type="file" id="fLogo" accept="image/*" hidden>
 
 <dialog id="dTpl"><div class="mh"><h2>Pilih template</h2><div class="sp"></div><button class="btn ghost sm" data-close>Tutup</button></div><div class="mb tg" id="tplGrid"></div></dialog>
-<dialog id="dHist"><div class="mh"><h2>Riwayat</h2><div class="sp"></div><button class="btn ghost sm" id="hClr">Hapus semua</button><button class="btn ghost sm" data-close>Tutup</button></div><div class="mb"><div class="hl" id="hList"></div></div></dialog>
+<dialog id="dHist"><div class="mh"><h2>Riwayat</h2><div class="sp"></div><button class="btn ghost sm" id="hClr">Hapus semua</button><button class="btn ghost sm" data-close>Tutup</button></div><div class="mb"><div class="htabs" id="hTabs"><button data-t="auto" class="on">Simpan otomatis<small id="hcA"></small></button><button data-t="out">Dicetak &amp; diekspor<small id="hcO"></small></button></div><div class="hsync" id="hSync"></div><div class="hl" id="hList"></div></div></dialog>
 <div id="toast"><span id="tMsg"></span><button id="tAct" hidden></button></div>
 
 <script>
@@ -744,7 +763,7 @@ const seq=id=>S.seq[id]||(S.seq[id]=1);
 const dateOf=d=>{if(d.dtAuto)return new Date();const t=new Date(d.dt);return isNaN(t)?new Date():t};
 const autoNo=d=>TPL[d.tpl].no(dateOf(d),seq(d.tpl),d);
 let saveT=0;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Penyimpanan browser penuh. Kecilkan atau hapus logo.')}},250)}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Penyimpanan browser penuh. Kecilkan atau hapus logo.')}syncUI()},250);logLater()}
 
 function calc(d){const t=TPL[d.tpl];
  const lines=d.items.filter(i=>(i.n||'').trim()||+i.p).map(i=>{const q=+i.q||0,p=+i.p||0,dc=d.opt.idisc?(+i.d||0):0,gross=Math.round(q*p),dAmt=Math.round(gross*dc/100);return{n:i.n,u:i.u,q,p,d:dc,gross,dAmt,amt:gross-dAmt}});
@@ -963,14 +982,58 @@ function record(){const d=doc(),k=calc(d),snapDoc=clone(d);snapDoc.dtAuto=false;
  const keys=Object.keys(S.cat);if(keys.length>800)keys.slice(0,keys.length-800).forEach(k=>delete S.cat[k]);
  fillCat();save()}
 function fillCat(){$('#cat').innerHTML=Object.values(S.cat).map(c=>`<option value="${e(c.n)}">${rp(c.p)}${c.u?' / '+e(c.u):''}</option>`).join('')}
-function openHist(){const L=$('#hList');
- L.innerHTML=S.hist.length?S.hist.map((h,i)=>`<div class="hr"><div><b>${e(h.no)}</b><small>${e(TPL[h.tpl]?.name||h.tpl)}${h.cust?' · '+e(h.cust):''} · ${fd(new Date(h.at),'DD MMM YYYY HH:mi')}</small></div><div class="am">Rp ${rp(h.total)}</div><div class="ac"><button class="btn sm" data-o="${i}">Buka</button><button class="btn sm ghost" data-h="${i}" title="Hapus">${svg('x')}</button></div></div>`).join(''):'<div class="empty">Belum ada struk yang diunduh atau dicetak.</div>';
- $('#dHist').showModal()}
+/* ---------- simpan otomatis: versi tiap struk, ikut tersinkron ke akun (amatu.js) ---------- */
+const LKEY='struk.log',CLOUD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1 0 8.5z"/></svg>';
+const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LKEY));return Array.isArray(a)?a:[]}catch(_){return[]}};
+var LOG=readLog(),logT=0,touched=false,hTab='auto',syncK='';
+document.addEventListener('input',ev=>{if(ev.target.closest('.ed'))touched=true},true);
+function logLater(){clearTimeout(logT);logT=setTimeout(logSnap,2000)}
+function logSnap(){clearTimeout(logT);const d=doc(),s=clone(d);s.logo=s.logoG=null;const sig=JSON.stringify(s);
+ LOG=readLog();const last=LOG.find(x=>x.tpl===d.tpl);
+ if(last?JSON.stringify(last.doc)===sig:!touched)return;
+ const now=Date.now(),no=d.no||'',v={tpl:d.tpl,no,cust:d.c.name||'',total:calc(d).total,n:calc(d).lines.length,first:now,at:now,doc:s};
+ if(LOG[0]&&LOG[0].tpl===d.tpl&&LOG[0].no===no&&now-LOG[0].first<120000){v.first=LOG[0].first;LOG[0]=v}else LOG.unshift(v);
+ for(let max=150;max>=20;max=Math.floor(max/2)){LOG=LOG.slice(0,max);try{localStorage.setItem(LKEY,JSON.stringify(LOG));break}catch(_){}}
+ touched=false;syncUI();if($('#dHist').open)openHist()}
+const acct=()=>{const A=window.AMATU;return A&&A.sess&&A.sess()?A:null};
+const inCloud=at=>{const A=acct();return!!A&&navigator.onLine&&at<A.synced()};
+function syncUI(){const el=$('#sSync');if(!el)return;const A=acct();let c='ok',t,tip;
+ if(!navigator.onLine){c='err';t='Offline';tip='Tidak ada internet. Perubahan tetap tersimpan di perangkat ini dan dikirim ke cloud saat online.'}
+ else if(!A){t='Tersimpan';tip='Tersimpan otomatis di browser ini'}
+ else if(A.pending()){c='wait';t='Menyimpan…';tip='Mengirim perubahan ke cloud'}
+ else{const s=A.synced();t='Tersimpan di cloud';tip='Tersimpan otomatis ke akun '+(A.sess().u||'')+(s?' · tersinkron '+fd(new Date(s),'DD MMM YYYY HH:mi:ss'):'')}
+ el.className='ss '+c;el.title=tip;el.lastElementChild.textContent=t;
+ const k=c+(A?A.synced():0);if(k!==syncK){syncK=k;if(hTab==='auto'&&$('#dHist').open)openHist()}}
+setInterval(syncUI,1500);addEventListener('online',syncUI);addEventListener('offline',syncUI);
+addEventListener('pagehide',()=>{if(logT)logSnap()});
+const dayLbl=t=>{const a=new Date(t),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);const n=Math.round((b-a)/864e5);return n===0?'Hari ini':n===1?'Kemarin':fd(new Date(t),'dddd, DD MMMM YYYY')};
+function openHist(){const L=$('#hList'),A=acct(),au=hTab==='auto';LOG=readLog();
+ $('#hTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===hTab));
+ $('#hcA').textContent=LOG.length||'';$('#hcO').textContent=S.hist.length||'';
+ const s=A&&A.synced();
+ $('#hSync').innerHTML=au?CLOUD+'<div>'+(A?`<b>Simpan otomatis aktif.</b> Setiap perubahan disimpan ke browser lalu dikirim ke akun <b>${e(A.sess().u||'')}</b> (Supabase) dalam ±2 detik. Versi baru dibuat tiap 2 menit saat mengedit.<br>${!navigator.onLine?'Offline, menunggu internet.':A.pending()?'Sedang mengirim perubahan…':s?'Terakhir tersinkron '+fd(new Date(s),'DD MMM YYYY HH:mi:ss')+'.':''}`:'<b>Simpan otomatis aktif</b> di browser ini. Masuk lewat Portal AMATU agar tersimpan juga ke cloud.')+'</div>'
+  :CLOUD+'<div>Struk yang dicetak, diunduh, disalin, atau dibagikan. Nomor dan tanggal dikunci saat dibuka kembali.</div>';
+ let html='',day='';
+ if(au)html=LOG.map((h,i)=>{const dl=dayLbl(h.at),hd=dl!==day?`<div class="hd">${dl}</div>`:'';day=dl;
+   const tm=fd(new Date(h.first||h.at),'HH:mi')+(h.at-(h.first||h.at)>=60000?'–'+fd(new Date(h.at),'HH:mi'):'');
+   const cl=A?(inCloud(h.at)?`<span class="cl ok">${CLOUD}cloud</span>`:'<span class="cl">menunggu sinkron</span>'):'perangkat ini';
+   return hd+`<div class="hr"><div><b>${e(h.no||'Tanpa nomor')}</b><small>${tm} · ${e(TPL[h.tpl]?.name||h.tpl)}${h.cust?' · '+e(h.cust):''} · ${h.n} baris · ${cl}</small></div><div class="am">Rp ${rp(h.total)}</div><div class="ac"><button class="btn sm" data-o="${i}">Pulihkan</button><button class="btn sm ghost" data-h="${i}" title="Hapus versi">${svg('x')}</button></div></div>`}).join('')||'<div class="empty">Belum ada versi tersimpan. Mulai edit struk, versi akan muncul di sini.</div>';
+ else html=S.hist.map((h,i)=>{const dl=dayLbl(h.at),hd=dl!==day?`<div class="hd">${dl}</div>`:'';day=dl;
+   return hd+`<div class="hr"><div><b>${e(h.no)}</b><small>${fd(new Date(h.at),'HH:mi')} · ${e(TPL[h.tpl]?.name||h.tpl)}${h.cust?' · '+e(h.cust):''}</small></div><div class="am">Rp ${rp(h.total)}</div><div class="ac"><button class="btn sm" data-o="${i}">Buka</button><button class="btn sm ghost" data-h="${i}" title="Hapus">${svg('x')}</button></div></div>`}).join('')||'<div class="empty">Belum ada struk yang diunduh atau dicetak.</div>';
+ L.innerHTML=html;if(!$('#dHist').open)$('#dHist').showModal()}
+$('#hTabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){hTab=b.dataset.t;openHist()}});
+function putDoc(src,at){const cur=S.docs[src.tpl],d=clone(src);if(cur){d.logo=cur.logo;d.logoG=cur.logoG;d.logoH=cur.logoH}
+ if(at){if(d.dtAuto){d.dtAuto=false;d.dt=isoLocal(new Date(at))}if(d.noAuto&&d.no)d.noAuto=false}
+ S.docs[src.tpl]=d;S.cur=src.tpl;buildEditor();changed()}
 $('#hList').addEventListener('click',ev=>{const o=ev.target.closest('[data-o]'),h=ev.target.closest('[data-h]');
- if(o){const H=S.hist[+o.dataset.o],cur=S.docs[H.tpl];const d=clone(H.doc);if(cur){d.logo=cur.logo;d.logoG=cur.logoG;d.logoH=cur.logoH}S.docs[H.tpl]=d;S.cur=H.tpl;$('#dHist').close();buildEditor();changed();toast('Struk '+H.no+' dibuka. Nomor dan tanggal dikunci.')}
- if(h){S.hist.splice(+h.dataset.h,1);save();openHist()}});
-$('#hClr').onclick=()=>{if(!S.hist.length)return;const old=S.hist;S.hist=[];save();openHist();toast('Riwayat dihapus',()=>{S.hist=old;save();openHist()})};
-$('#bHist').onclick=openHist;
+ if(o&&hTab==='auto'){if(logT)logSnap();const H=LOG[+o.dataset.o];if(!H)return;const prev=clone(doc()),pc=S.cur;putDoc(H.doc,H.at);$('#dHist').close();
+  toast('Versi '+fd(new Date(H.at),'HH:mi')+' dipulihkan',()=>{S.docs[prev.tpl]=prev;S.cur=pc;buildEditor();changed()})}
+ else if(o){const H=S.hist[+o.dataset.o];putDoc(H.doc);$('#dHist').close();toast('Struk '+H.no+' dibuka. Nomor dan tanggal dikunci.')}
+ if(h&&hTab==='auto'){LOG.splice(+h.dataset.h,1);localStorage.setItem(LKEY,JSON.stringify(LOG));openHist()}
+ else if(h){S.hist.splice(+h.dataset.h,1);save();openHist()}});
+$('#hClr').onclick=()=>{if(hTab==='auto'){if(!LOG.length)return;const old=LOG;LOG=[];localStorage.setItem(LKEY,'[]');openHist();toast('Versi simpan otomatis dihapus',()=>{LOG=old;localStorage.setItem(LKEY,JSON.stringify(old));openHist()});return}
+ if(!S.hist.length)return;const old=S.hist;S.hist=[];save();openHist();toast('Riwayat dihapus',()=>{S.hist=old;save();openHist()})};
+$('#bHist').onclick=openHist;$('#sSync').onclick=()=>{hTab='auto';openHist()};
 $('#bNew').onclick=()=>{const d=doc(),old=clone(d),oldSeq=seq(d.tpl);
  if(!d.noAuto){const m=String(d.no).match(/(\d+)\D*$/);S.seq[d.tpl]=Math.max(oldSeq,m?+m[1]:0)+1}else S.seq[d.tpl]=oldSeq+1;
  Object.assign(d,{noAuto:true,dtAuto:true,paid:'',note:''});d.c={name:'',addr:'',phone:''};d.items=[{n:'',q:1,u:'',p:0,d:0}];d.disc.v=0;d.ship=0;
