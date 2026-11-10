@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318181b'/%3E%3Cpath d='M10 7h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z' fill='%23fff'/%3E%3Cpath d='M13 12h6M13 15.5h6M13 19h3.5' stroke='%2318181b' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Allura&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f3f1;--panel:#fff;--line:#e6e6e2;--line2:#d8d8d3;--tx:#18181b;--tx2:#5c5c63;--tx3:#8c8c93;--ac:#18181b;--acTx:#fff;--hi:#2563eb;--desk:#e4e3df;--field:#fff;--fieldB:#d6d6d1;--hover:#f2f2ef;--warn:#b42318;--ok:#15803d;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151517;--panel:#1c1c1f;--line:#2a2a2f;--line2:#35353b;--tx:#ececee;--tx2:#a3a3ab;--tx3:#74747c;--ac:#ececee;--acTx:#121214;--hi:#6b9bff;--desk:#101012;--field:#151517;--fieldB:#38383e;--hover:#25252a;--warn:#f87171;--ok:#4ade80;color-scheme:dark}}
@@ -326,6 +326,86 @@ dialog::backdrop{background:rgba(15,15,18,.42)}
 .kw-nm{font-weight:600;border-top:1px solid #555;padding-top:.8mm;display:inline-block;min-width:42mm}
 .kw .stamp{right:62mm;bottom:12mm;font-size:17px}
 
+.kw-sg{position:relative}
+.kw-si{position:absolute;left:50%;bottom:4.6mm;transform:translateX(-50%);max-width:58mm;object-fit:contain;z-index:2}
+.kw-cp{position:absolute;left:12%;bottom:2mm;transform:translateX(-50%) rotate(-7deg);opacity:.9;object-fit:contain;z-index:1}
+
+/* kwitansi blanko (guilloche) */
+.kb{overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#141414;font-size:calc(11px*var(--fs)*var(--k))}
+.kb img.kb-bg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
+.kb img.kb-im{position:absolute;display:block;max-width:none;object-fit:contain}
+.kb-in{position:absolute;inset:0}
+.kb-in>div{position:absolute;display:flex;align-items:flex-end;min-width:0}
+.kb-l{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.3em;color:var(--ink);white-space:nowrap;line-height:1;padding-bottom:.9mm}
+.kb-v{border-bottom:.28mm solid var(--ink);font-weight:600;line-height:1.1;padding:0 1.6mm .8mm;white-space:nowrap;overflow:hidden}
+.kb-in .kb-c{justify-content:center;text-align:center}
+.kb-in .kb-ti{justify-content:center;align-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:2.15em;letter-spacing:.34em;padding-left:.34em;color:var(--ink);line-height:1}
+.kb-in .kb-is{display:block;text-align:right;color:var(--ink);font-size:.74em;line-height:1.3;white-space:pre-line;overflow:hidden}
+.kb-is b{display:block;font-size:1.28em;font-weight:700;color:#141414;line-height:1.2}
+.kb-in .kb-tb{align-items:center;font-weight:700;font-style:italic;line-height:1.18;white-space:normal;padding:0 1mm}
+.kb-in .kb-un{display:block;white-space:normal;font-weight:600;overflow:hidden;overflow-wrap:anywhere}
+.kb-in .kb-rl{border-bottom:.28mm solid var(--ink)}
+.kb-in .kb-rp{align-items:center;gap:2.4mm}
+.kb-rp i{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.55em;color:var(--ink)}
+.kb-rp b{font-size:1.7em;font-weight:800;letter-spacing:.01em}
+.kb-in .kb-mt{flex-direction:column;justify-content:center;align-items:center;border:.3mm dashed #8f8f96;font-size:.6em;letter-spacing:.1em;color:#77777e;line-height:1.35;text-align:center;background:rgba(255,255,255,.55)}
+.kb-mt small{font-size:.85em;letter-spacing:.02em;margin-top:.8mm;opacity:.8}
+.kb-in .kb-nm{font-weight:700;white-space:nowrap}
+.kb-in .kb-jb{justify-content:center;align-items:flex-start;font-size:.78em;color:var(--ink);white-space:nowrap}
+.kb-in .kb-sb{display:flex;flex-direction:column;align-items:stretch;gap:1.5mm;font-size:.74em;overflow:hidden}
+.kb-sr span{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.32em;color:var(--ink);line-height:1}
+.kb-sr b{display:block;border-bottom:.25mm solid var(--ink);font-weight:600;padding:.4mm .6mm .5mm;min-height:1.3em;line-height:1.22;overflow-wrap:anywhere;overflow:hidden}
+.kb-sr.un b{max-height:5em}
+.kb-sr.rp{margin-top:auto}
+.kb-sr.rp b{font-size:1.35em;font-weight:800}
+.kb-in b,.kb-v,.kb-tb,.kb-un{text-shadow:0 0 .35mm #fff,0 0 .35mm #fff,0 0 .7mm #fff}
+.kb-in.hw .kb-v,.kb-in.hw .kb-un,.kb-in.hw .kb-tb,.kb-in.hw .kb-sr b{font-family:Caveat,cursive;font-weight:600;color:#1a2c8c;font-size:1.36em;font-style:normal}
+.kb-in.hw .kb-v{padding-bottom:.2mm;line-height:1}
+.kb-in.hw .kb-rp b{font-family:Caveat,cursive;color:#1a2c8c;font-size:2.2em;font-weight:600}
+.kb-in.hw .kb-nm{font-family:Caveat,cursive;color:#1a2c8c;font-size:1.5em;font-weight:600}
+
+/* editor kwitansi: warna, kelengkapan, tanda tangan */
+.swc{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.swc button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 6px;border:1px solid var(--line2);border-radius:16px;background:var(--panel);font-size:12px;font-weight:500}
+.swc button i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.swc button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.kwtb{font-size:12px;color:var(--tx2);background:var(--hover);border-radius:6px;padding:7px 9px;line-height:1.4;margin-top:-4px}
+.kwtb b{color:var(--tx);font-weight:600;font-style:italic}
+.ckl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.ckl li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4}
+.ckl li i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;margin-top:1px}
+.ckl .ok i{background:var(--ok)}.ckl .wn i{background:#d97706}.ckl .no i{background:var(--warn)}
+.ckl small{display:block;color:var(--tx3);font-size:11.5px}
+.cks{margin-top:10px;padding:8px 10px;border-radius:7px;font-size:12px;font-weight:600}
+.cks.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.cks.no{background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn)}
+.sgr{display:flex;align-items:center;gap:10px;padding:10px;border:1px dashed var(--line2);border-radius:8px}
+.sgr+.sgr{margin-top:8px}
+.sgr img{height:46px;width:110px;object-fit:contain;background:#fff;border-radius:4px;padding:2px;border:1px solid var(--line)}
+.sgr .lt{flex:1;font-size:12px;color:var(--tx2);min-width:0}
+.sgr .lt b{display:block;color:var(--tx);font-weight:600}
+.sgr input[type=range]{width:100%;accent-color:var(--ac)}
+#dSig{width:min(700px,calc(100vw - 24px))}
+.sgpad{position:relative;border:1px solid var(--line2);border-radius:10px;background:#fff;height:250px;touch-action:none;overflow:hidden}
+.sgpad canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.sgpad .sgl{position:absolute;left:28px;right:28px;bottom:58px;border-top:1px dashed #c4c4ca;font-size:11px;color:#a1a1a8;padding-top:5px;pointer-events:none}
+.sgpad .sgx{position:absolute;left:30px;bottom:64px;font-size:20px;color:#b9b9c0;pointer-events:none}
+.sgpad img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain}
+.sgty input{width:100%;height:36px;border:1px solid var(--fieldB);background:var(--field);border-radius:7px;padding:0 10px;outline:none;font-size:14px}
+.sgfs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sgfs button{height:86px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:#111;font-size:36px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 12px;line-height:1}
+.sgfs button.on{border-color:var(--hi);box-shadow:0 0 0 2px color-mix(in srgb,var(--hi) 35%,transparent)}
+.sgup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:250px;border:1.5px dashed var(--line2);border-radius:10px;text-align:center;color:var(--tx2);font-size:12.5px;padding:16px}
+.sgup.has{border-style:solid;background:#fff;position:relative;padding:0}
+.sgbar{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;font-size:12px;color:var(--tx2)}
+.inks{display:flex;gap:6px}
+.inks button{width:24px;height:24px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line2);padding:0}
+.inks button.on{box-shadow:0 0 0 2px var(--hi)}
+.sgbar input[type=range]{width:90px;accent-color:var(--ac)}
+.sgbar .sp{flex:1}
+.sgnote{font-size:11.5px;color:var(--tx3);margin-top:8px}
+@media (max-width:560px){.sgfs{grid-template-columns:1fr}.sgpad,.sgup{height:210px}}
+
 /* bengkel */
 .bg{font-family:Inter,system-ui,sans-serif;font-size:calc(9.6px*var(--fs)*var(--k));line-height:1.45;color:#1c1c1e;padding:10mm 10mm 9mm}
 .bg-h{display:flex;gap:4mm;align-items:flex-start;padding-bottom:3mm;border-bottom:2px solid var(--ac)}
@@ -428,9 +508,19 @@ dialog::backdrop{background:rgba(15,15,18,.42)}
 <div id="stage"></div>
 <datalist id="cat"></datalist>
 <input type="file" id="fLogo" accept="image/*" hidden>
+<input type="file" id="fSig" accept="image/*" hidden>
+<input type="file" id="fCap" accept="image/*" hidden>
 
 <dialog id="dTpl"><div class="mh"><h2>Pilih template</h2><div class="sp"></div><button class="btn ghost sm" data-close>Tutup</button></div><div class="mb tg" id="tplGrid"></div></dialog>
 <dialog id="dHist"><div class="mh"><h2>Riwayat</h2><div class="sp"></div><button class="btn ghost sm" id="hClr">Hapus semua</button><button class="btn ghost sm" data-close>Tutup</button></div><div class="mb"><div class="htabs" id="hTabs"><button data-t="auto" class="on">Simpan otomatis<small id="hcA"></small></button><button data-t="out">Dicetak &amp; diekspor<small id="hcO"></small></button></div><div class="hsync" id="hSync"></div><div class="hl" id="hList"></div></div></dialog>
+<dialog id="dSig"><div class="mh"><h2>Tanda tangan</h2><div class="sp"></div><button class="btn ghost sm" data-close>Tutup</button></div><div class="mb">
+ <div class="htabs" id="sgTabs"><button data-t="draw" class="on">Gambar</button><button data-t="type">Ketik nama</button><button data-t="up">Unggah foto</button></div>
+ <div id="sgP-draw"><div class="sgpad"><canvas id="sgCv"></canvas><span class="sgx">&times;</span><div class="sgl">Tanda tangan di atas garis</div></div></div>
+ <div id="sgP-type" class="sgty" hidden><input id="sgName" placeholder="Ketik nama penanda tangan" autocomplete="off"><div class="sgfs" id="sgFs"></div></div>
+ <div id="sgP-up" hidden><div class="sgup" id="sgUp"></div></div>
+ <div class="sgbar"><span>Tinta</span><div class="inks" id="sgInk"></div><span id="sgWl">Tebal</span><input type="range" id="sgW" min="1.2" max="4.8" step="0.1" value="2.6"><div class="sp"></div><button class="btn sm ghost" id="sgClr">Ulangi</button><button class="btn sm pri" id="sgOk">Pakai tanda tangan</button></div>
+ <div class="sgnote">Tanda tangan disimpan bersama dokumen ini di akun Anda dan dibubuhkan di atas nama penerima.</div>
+</div></dialog>
 <div id="toast"><span id="tMsg"></span><button id="tAct" hidden></button></div>
 
 <script>
@@ -466,7 +556,7 @@ function set(o,k,v){const p=k.split('.'),l=p.pop();p.reduce((a,b)=>a[b]??(a[b]={
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- kertas ---------- */
-const PAPER={'58':{w:58,th:1,l:'Thermal 58 mm'},'80':{w:80,th:1,l:'Thermal 80 mm'},cf:{w:241,h:140,l:'Continuous form 9,5 × 5,5 in'},A4:{w:210,h:297,l:'A4'},LTR:{w:216,h:279,l:'Letter'},A5:{w:148,h:210,l:'A5'},A5L:{w:210,h:148,l:'A5 mendatar'},K3:{w:210,h:99,l:'1/3 A4'},A6:{w:105,h:148,l:'A6'}};
+const PAPER={'58':{w:58,th:1,l:'Thermal 58 mm'},'80':{w:80,th:1,l:'Thermal 80 mm'},cf:{w:241,h:140,l:'Continuous form 9,5 × 5,5 in'},A4:{w:210,h:297,l:'A4'},LTR:{w:216,h:279,l:'Letter'},A5:{w:148,h:210,l:'A5'},A5L:{w:210,h:148,l:'A5 mendatar'},K3:{w:210,h:99,l:'1/3 A4'},KWS:{w:285,h:90,l:'Kwitansi sedang 28,5 × 9 cm'},KWB:{w:320,h:100,l:'Kwitansi besar 32 × 10 cm (cetak di F4 mendatar)'},KWK:{w:215,h:75,l:'Kwitansi kecil 21,5 × 7,5 cm'},A6:{w:105,h:148,l:'A6'}};
 
 /* ---------- potongan thermal ---------- */
 const R=(l,r='',c='')=>`<div class="r ${c}"><span>${l}</span><span>${r}</span></div>`;
@@ -496,6 +586,54 @@ const tail=x=>(x.d.note?`<div class="note">${e(x.d.note)}</div>`:'')+(x.d.footer
 const stamp=(x,txt='LUNAS')=>x.d.opt.stamp&&(x.t.pm!=='dp'||x.k.rest<=0)?`<div class="stamp">${txt}</div>`:'';
 const sumTable=(x,cls)=>`<table class="${cls}">${sums(x).map(([l,v,c])=>`<tr class="${c||''}"><td>${e(l)}</td><td>${c==='tot'||/^[\d-]/.test(v)?'Rp '+v:v}</td></tr>`).join('')}</table>`;
 const lgImg=x=>x.d.logo?`<div class="lgi"><img src="${x.d.logo}" style="height:${x.d.logoH||12}mm" alt=""></div>`:'';
+
+/* ---------- kwitansi blanko: pola guilloche vektor (SVG) ---------- */
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const tbT=n=>terbilang(n).replace(/(^|\s)\S/g,m=>m.toUpperCase());
+const KBPAL={biru:{l:'Biru',t:'#3a98d4',bg:'#e8f4fb',d:'#1b5c8e',ink:'#0f3556'},hijau:{l:'Hijau',t:'#5aad33',bg:'#eef8e6',d:'#2f6e15',ink:'#1a430b'},merah:{l:'Merah',t:'#dc4c56',bg:'#fdeeee',d:'#9e1e28',ink:'#5a0f15'},kuning:{l:'Kuning',t:'#d29a0a',bg:'#fff6d8',d:'#8a5f00',ink:'#4a3400'},ungu:{l:'Ungu',t:'#9361cc',bg:'#f4edfb',d:'#55308d',ink:'#2f1856'},abu:{l:'Abu-abu',t:'#858c95',bg:'#f1f2f4',d:'#434951',ink:'#1e2228'}};
+function kbGeo(W,H){const m=2.5,fb=3.4,sw=Math.min(58,Math.round(W*.215)),gap=4,st={x:m,y:m,w:sw,h:H-2*m},mn={x:m+sw+gap,y:m,w:W-2*m-sw-gap,h:H-2*m},kk=Math.max(.66,Math.min(1.12,W/285));
+ const G={m,fb,gap,st,mn,kk,ix0:mn.x+fb+3.2,ix1:mn.x+mn.w-fb-3.2,iy0:mn.y+fb+2,iy1:mn.y+mn.h-fb-1.6,sx0:st.x+fb+2.2,sx1:st.x+st.w-fb-2.2,lab:31*kk};
+ const ih=G.iy1-G.iy0,Y=f=>G.iy0+ih*f;G.iw=G.ix1-G.ix0;
+ /* blok tanda tangan: kotak meterai 32 x 24 mm (ukuran asli) tepat di bawah goresan tanda tangan */
+ G.sw=66*Math.min(1,kk+.1);G.sc=G.ix1-G.sw/2-1;G.nm=G.iy1-4.4;G.mtB=G.nm-5.2*kk-.6;G.mtT=G.mtB-24;G.date=G.mtT-1.2;G.mtX=G.sc-20;G.signL=G.sc-G.sw/2-3;
+ Object.assign(G,{hdr:Y(.1),r1:Y(.2),r2:Y(.31),u1:Y(.42),lh:ih*.075});
+ G.cut=y=>y>G.date-6.5*kk-1?G.signL:G.ix1;G.tbT=G.r2-ih*.085;G.tbB=G.r2+ih*.016;
+ G.rpB=G.iy1-1;G.rpT=G.rpB-Math.min(11,ih*.13);G.rpW=Math.min(G.iw*.4,G.signL-G.ix0-4);
+ return G}
+function kbBuild(W,H,c){const G=kbGeo(W,H),{st,mn,fb}=G,F=v=>Math.round(v*100)/100,TAU=Math.PI*2;
+ const path=(n,fn)=>{let s='';for(let i=0;i<=n;i++){const p=fn(i/n*TAU);s+=(i?'L':'M')+F(p[0])+' '+F(p[1])}return s};
+ const ros=(cx,cy,rx,ry,q=1,col=c.t)=>{const E=(r,t)=>[cx+rx*r*Math.cos(t),cy+ry*r*Math.sin(t)];
+  const ring=(a,b,m,N,pp)=>{let s='';for(let j=0;j<N;j++)s+=path(Math.round(m*pp*q),t=>E(a+b*Math.sin(m*t+j*TAU/N),t));return s};
+  const loop=(R,a,k,N,pp)=>{let s='';for(let j=0;j<N;j++){const ph=j*TAU/N;s+=path(Math.round(k*pp*q),t=>[cx+rx*(R*Math.cos(t)+a*Math.cos(k*t+ph)),cy+ry*(R*Math.sin(t)+a*Math.sin(k*t+ph))])}return s};
+  const el=(r,w,f='none')=>`<ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*r)}" ry="${F(ry*r)}" fill="${f}" stroke="${f==='none'?col:'none'}" stroke-width="${w}"/>`;
+  return el(1.04,0,'rgba(255,255,255,.74)')+el(1,.17)+el(.985,.07)
+   +`<path d="${ring(.905,.07,36,6,12)}" fill="none" stroke="${col}" stroke-width=".1"/>`
+   +`<path d="${ring(.62,.13,22,7,12)}" fill="none" stroke="${col}" stroke-width=".095"/>`
+   +`<path d="${loop(.4,.062,26,4,14)}" fill="none" stroke="${col}" stroke-width=".085"/>`
+   +`<path d="${ring(.2,.075,12,5,12)+ring(.1,.04,8,3,12)}" fill="none" stroke="${col}" stroke-width=".08"/>`+el(.025,0,col)};
+ const sine=(w,h,amp,ph)=>{let s='';for(let i=0;i<=20;i++){const x=w*i/20;s+=(i?'L':'M')+F(x)+' '+F(h/2+amp*Math.sin(TAU*x/w+ph))}return s};
+ const pat=(id,w,h,inner)=>`<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${inner}</pattern>`;
+ const eye=col=>`<path d="M0 .95Q.475 -.05 .95 .95T1.9 .95M0 .95Q.475 1.95 .95 .95T1.9 .95" fill="none" stroke="${col}" stroke-width=".13"/><circle cx=".95" cy="0" r=".2" fill="${col}"/><circle cx=".95" cy="1.9" r=".2" fill="${col}"/>`;
+ const defs=pat('lt',4.4,1.5,`<path d="${sine(4.4,1.5,.75,0)}${sine(4.4,1.5,.75,Math.PI)}" fill="none" stroke="${c.t}" stroke-width=".085"/>`)
+  +pat('dg',3,3,`<path d="M0 0L3 3M3 0L0 3" stroke="${c.t}" stroke-width=".06" stroke-opacity=".55"/>`)
+  +pat('fm',1.9,1.9,eye(c.t))+pat('fs',1.9,1.9,eye(c.d))
+  +pat('hl',1,.62,`<path d="M0 .31H1" stroke="${c.d}" stroke-width=".26"/>`);
+ const rect=(b,ins,attr)=>`<rect x="${F(b.x+ins)}" y="${F(b.y+ins)}" width="${F(b.w-2*ins)}" height="${F(b.h-2*ins)}" ${attr}/>`;
+ const frame=(b,col,pid)=>{const dep=.85,i0=dep+.25,R=(x,y,w,h)=>`M${F(x)} ${F(y)}h${F(w)}v${F(h)}h${F(-w)}Z`;let z='';
+  const side=(x0,y0,dx,dy,len,nx,ny)=>{const n=Math.max(2,Math.round(len/1.1));for(let k=0;k<=n;k++){const u=k/n,o=k%2?dep:0;z+=(z?'L':'M')+F(x0+dx*len*u+nx*o)+' '+F(y0+dy*len*u+ny*o)}};
+  side(b.x,b.y,1,0,b.w,0,1);side(b.x+b.w,b.y,0,1,b.h,-1,0);side(b.x+b.w,b.y+b.h,-1,0,b.w,0,-1);side(b.x,b.y+b.h,0,-1,b.h,1,0);
+  return `<path d="${R(b.x+i0,b.y+i0,b.w-2*i0,b.h-2*i0)}${R(b.x+fb,b.y+fb,b.w-2*fb,b.h-2*fb)}" fill="url(#${pid})" fill-rule="evenodd"/><path d="${z}Z" fill="none" stroke="${col}" stroke-width=".16" stroke-linejoin="round"/>`
+   +rect(b,i0,`fill="none" stroke="${col}" stroke-width=".12"`)+rect(b,fb,`fill="none" stroke="${col}" stroke-width=".32"`)+rect(b,fb+.65,`fill="none" stroke="${col}" stroke-width=".12"`)};
+ const field=b=>rect(b,fb,`fill="${c.bg}"`)+rect(b,fb,'fill="url(#lt)"')+rect(b,fb,'fill="url(#dg)"');
+ const band=(x0,x1,y0,y1,s=3)=>`<polygon points="${F(x0+s)},${F(y0)} ${F(x1)},${F(y0)} ${F(x1-s)},${F(y1)} ${F(x0)},${F(y1)}" fill="url(#hl)" fill-opacity=".6" stroke="${c.d}" stroke-width=".2" stroke-opacity=".8"/>`;
+ let b=field(mn)+ros(mn.x+mn.w*.5,mn.y+mn.h*.53,mn.w*.28,mn.h*.37)+ros(mn.x+mn.w*.875,mn.y+mn.h*.46,mn.h*.19,mn.h*.19,.6)
+  +band(G.ix0+G.lab,G.cut(G.r2),G.tbT,G.tbB)+band(G.ix0,G.ix0+G.rpW,G.rpT,G.rpB)+frame(mn,c.t,'fm');
+ b+=field(st)+ros(st.x+st.w/2,st.y+st.h/2,st.w*.36,st.h*.37,.75)+frame(st,c.d,'fs');
+ const px=st.x+st.w+G.gap/2;b+=`<path d="M${F(px)} ${F(st.y)}V${F(st.y+st.h)}" stroke="#9a9aa2" stroke-width=".2" stroke-dasharray=".9 .9"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${b}</svg>`}
+const KBU={};
+function kbURL(W,H,ck){const k=W+'x'+H+ck;if(!KBU[k])KBU[k]=URL.createObjectURL(new Blob([kbBuild(W,H,KBPAL[ck]||KBPAL.biru)],{type:'image/svg+xml'}));return KBU[k]}
+const sigImgs=(x,cls)=>(x.d.cap?`<img class="${cls}cp" src="${x.d.cap}" style="height:${x.d.capH||22}mm" alt="">`:'')+(x.d.sig?`<img class="${cls}si" src="${x.d.sig}" style="height:${x.d.sigH||16}mm" alt="">`:'');
 
 /* ---------- template ---------- */
 const TPL={
@@ -724,7 +862,7 @@ const TPL={
    ${d.opt.sign?`<div class="fk-sign">Hormat kami,<div class="fk-sp"></div><div class="fk-sn">${e(d.staff)||'&nbsp;'}</div><div class="fk-m">${e(s.name)}</div></div>`:''}
    ${d.footer?`<div class="fk-foot">${e(d.footer)}</div>`:''}${stamp(x)}`}},
 
- kuitansi:{name:'Kuitansi',grp:'Dokumen',desc:'Tanda terima pembayaran dengan bonggol',kind:'doc',cls:'kw',papers:['K3','A5L'],paper:'K3',pm:'none',f:'kuitansi',
+ kuitansi:{name:'Kuitansi',grp:'Dokumen',desc:'Tanda terima pembayaran dengan bonggol',kind:'doc',cls:'kw',papers:['K3','A5L'],paper:'K3',pm:'none',f:'kuitansi',sig:1,
   lab:{staff:'Penerima',cust:'Diterima dari',paid:'',sline:'Info tambahan'},
   fields:[{k:'untuk',l:'Untuk pembayaran (kosong = nama barang)',area:1,w:1},{k:'kota',l:'Kota'},{k:'materai',l:'Kotak meterai',chk:1}],opts:['stamp'],
   hint:'Jumlah kuitansi diambil dari total daftar barang di bawah.',
@@ -738,7 +876,38 @@ const TPL={
    <div class="kw-row"><div class="kw-l">Sudah terima dari</div><div class="kw-v">${e(d.c.name)}</div></div>
    <div class="kw-row"><div class="kw-l">Uang sejumlah</div><div class="kw-v kw-tb">${terbilang(k.total)}</div></div>
    <div class="kw-row"><div class="kw-l">Untuk pembayaran</div><div class="kw-v">${e(untuk)}</div></div>
-   <div class="kw-ft"><div class="kw-amt">Rp ${rp(k.total)},-</div><div class="kw-sg"><div>${X.kota?e(X.kota)+', ':''}${fd(x.dt,'DD MMMM YYYY')}</div>${X.materai?'<div class="kw-mt">METERAI</div>':'<div class="kw-sp"></div>'}<div class="kw-nm">${e(d.staff)||'&nbsp;'}</div></div></div></div>${stamp(x)}`}},
+   <div class="kw-ft"><div class="kw-amt">Rp ${rp(k.total)},-</div><div class="kw-sg"><div>${X.kota?e(X.kota)+', ':''}${fd(x.dt,'DD MMMM YYYY')}</div>${X.materai?'<div class="kw-mt">METERAI</div>':'<div class="kw-sp"></div>'}${sigImgs(x,'kw-')}<div class="kw-nm">${e(d.staff)||'&nbsp;'}</div></div></div></div>${stamp(x)}`}},
+
+ kwitansi:{name:'Kwitansi Blanko',grp:'Dokumen',desc:'Blanko guilloche biru, hijau, merah, kuning · terbilang & tanda tangan',kind:'doc',cls:'kb',papers:['KWS','KWB','KWK','K3'],paper:'KWS',pm:'none',f:'kwitansi',amt:1,sig:1,colors:1,hi:1,
+  lab:{staff:'Nama penerima (penanda tangan)',cust:'Telah terima dari',paid:'',sline:'Info tambahan (NPWP / rekening)'},
+  fields:[{k:'amt',l:'Uang sejumlah (Rp)',num:1,w:1},{k:'untuk',l:'Untuk pembayaran',area:1,w:1},{k:'kota',l:'Kota'},{k:'jabatan',l:'Jabatan penerima (opsional)'},{k:'gaya',l:'Gaya isian',sel:['Ketik rapi','Tulisan tangan']},{k:'materai',l:'Kotak meterai Rp10.000',chk:1}],opts:[],
+  no:(t,s)=>`${pz(s,3)}/KW/${ROM[t.getMonth()]}/${t.getFullYear()}`,
+  sample:()=>({c:{name:'Bpk. Andi Saputra'},staff:'Hendra Wijaya',x:{amt:12500000,untuk:'Uang muka (termin 1 dari 3) renovasi dapur rumah di Jl. Dago Asri No. 12, Bandung',kota:'Bandung',jabatan:'',gaya:'Ketik rapi',materai:true}}),
+  r(x){const {d,k,P}=x,X=d.x,s=d.s,G=kbGeo(P.w,P.h),c=KBPAL[d.kc]||KBPAL.biru,F=v=>Math.round(v*100)/100;
+   const box=(l,t,w,h,cls,inner,st='')=>`<div class="${cls}" style="left:${F(l)}mm;top:${F(t)}mm;width:${F(w)}mm;height:${F(h)}mm;${st}">${inner}</div>`;
+   const {ix0,ix1,iw,lab,kk}=G,hw=X.gaya==='Tulisan tangan',hf=hw?1.36:1,untuk=(X.untuk||'').trim(),amt=k.total,tbs=amt?`# ${tbT(amt)} #`:'';
+   const rh=5.2*kk;let h=box(ix0,G.hdr-rh,7*kk,rh,'kb-l','No.')+box(ix0+7*kk,G.hdr-rh,38*kk,rh,'kb-v',e(d.no));
+   h+=box(G.mn.x+G.mn.w*.5-24,G.hdr-8.4,48,8.4,'kb-ti','KWITANSI');
+   if(s.name)h+=box(ix1-44,G.iy0-.8,44,G.hdr-G.iy0+1.4,'kb-is',`<b>${e(s.name)}</b>${e([s.addr,s.phone,s.line].filter(Boolean).join(' · '))}`);
+   h+=box(ix0,G.r1-rh,lab,rh,'kb-l','Telah terima dari')+box(ix0+lab,G.r1-rh,G.cut(G.r1)-ix0-lab,rh,'kb-v',e(d.c.name));
+   const tbW=G.cut(G.r2)-ix0-lab-6.4,tcap=tbW/1.75/kk,tf=tbs.length<=tcap?1:Math.max(.7,Math.min(.92,Math.sqrt(tcap*1.05/tbs.length)));
+   h+=box(ix0,G.r2-rh,lab,rh,'kb-l','Uang sejumlah')+box(ix0+lab+3.2,G.tbT,tbW,G.tbB-G.tbT,'kb-tb',e(tbs),`font-size:${F(tf*hf)}em`);
+   const L=G.lh,uR=Math.min(G.cut(G.u1),G.cut(G.u1+L),G.cut(G.u1+2*L)),uw=uR-ix0,cap=(uw*3-lab)/(hw?1.75:1.5)/kk,uf=untuk.length<=cap?1:Math.max(.66,Math.sqrt(cap/untuk.length)),fmm=11*(d.fs||1)*kk*uf*hf/MMPX,sh=L/2-1.45-.365*fmm;
+   h+=box(ix0,G.u1-rh,lab,rh,'kb-l','Untuk pembayaran');
+   for(let i=0;i<3;i++){const y=G.u1+i*L,x0=i?ix0:ix0+lab;h+=box(x0,y-1,G.cut(y)-x0,1,'kb-rl','')}
+   h+=box(ix0,G.u1-L+sh,uw,3*L-sh+.6,'kb-un',e(untuk),`line-height:${F(L)}mm;text-indent:${lab}mm;padding:0 1.6mm;font-size:${F(uf*hf)}em`);
+   h+=box(ix0+3.4,G.rpT,G.rpW-6.8,G.rpB-G.rpT,'kb-rp',`<i>Rp.</i><b>${amt?rp(amt)+',-':''}</b>`);
+   const cx=G.sc,sw=G.sw,mid=(G.mtT+G.mtB)/2;
+   h+=box(cx-sw/2,G.date-rh,sw,rh,'kb-v kb-c',`${X.kota?e(X.kota)+', ':''}${x.dt.getDate()} ${BL[x.dt.getMonth()]} ${x.dt.getFullYear()}`);
+   if(X.materai)h+=box(G.mtX-16,G.mtT,32,24,'kb-mt','TEMPEL<br>METERAI<br>Rp10.000<br><small>32 × 24 mm</small>');
+   h+=box(cx-sw/2,G.nm-rh,sw,rh,'kb-nm kb-c',d.staff?`( ${e(d.staff)} )`:'( '+'.'.repeat(34)+' )');
+   if(X.jabatan)h+=box(cx-sw/2,G.nm+.3,sw,3.8*kk,'kb-jb',e(X.jabatan));
+   const im=(src,ar,hh,x0,y0,st='')=>{let w=hh*(ar||1);if(w>62){hh*=62/w;w=62}return `<img class="kb-im" src="${src}" style="left:${F(x0-w/2)}mm;top:${F(y0-hh/2)}mm;width:${F(w)}mm;height:${F(hh)}mm;${st}" alt="">`};
+   if(d.cap)h+=im(d.cap,d.capAR,d.capH||22,G.mtX-8,mid,'opacity:.9;transform:rotate(-6deg)');
+   if(d.sig)h+=im(d.sig,d.sigAR,d.sigH||16,G.mtX+16,mid+1);
+   const sc2=Math.floor((G.sx1-G.sx0)/1.25*3.4/kk),su=untuk.length>sc2?untuk.slice(0,sc2-1).trim()+'…':untuk;
+   h+=box(G.sx0,G.iy0+.4,G.sx1-G.sx0,G.iy1-G.iy0-.4,'kb-sb',`<div class="kb-sr"><span>No.</span><b>${e(d.no)}</b></div><div class="kb-sr"><span>Tanggal</span><b>${fd(x.dt,'DD/MO/YYYY')}</b></div><div class="kb-sr"><span>Dari</span><b>${e(d.c.name)}</b></div><div class="kb-sr un"><span>Untuk</span><b>${e(su)}</b></div><div class="kb-sr rp"><span>Rp.</span><b>${amt?rp(amt)+',-':''}</b></div>`);
+   return `<img class="kb-bg" src="${kbURL(P.w,P.h,d.kc||'biru')}" alt=""><div class="kb-in${hw?' hw':''}" style="--ink:${c.ink}">${h}</div>`}},
 };
 const GROUPS=['Ritel','Makanan & minuman','Kendaraan','Jasa','Toko & grosir','Dokumen'];
 const PAYS=['Tunai','QRIS','Debit','Kartu kredit','Transfer','E-wallet'];
@@ -751,7 +920,7 @@ if(!TPL[S.cur])S.cur='minimarket';
 function fresh(id,blank){const t=TPL[id],sm=blank?{}:t.sample();
  const d={tpl:id,s:{name:'',addr:'',phone:'',line:''},c:{name:'',addr:'',phone:''},no:'',noAuto:true,dt:isoLocal(new Date()),dtAuto:true,staff:'',pay:'Tunai',paid:'',
   items:[],disc:{t:'rp',v:0},fee:{label:'Biaya layanan',t:'rp',v:0},ship:0,tax:{on:false,pct:11,incl:true,label:'PPN'},x:{},note:'',footer:'',logo:null,logoG:null,logoH:12,
-  paper:t.paper,fs:1,opt:{terb:false,sign:false,stamp:false,idisc:false,accent:'#1f2937'}};
+  paper:t.paper,fs:1,kc:'biru',sig:null,sigAR:3,sigH:16,cap:null,capAR:1,capH:22,opt:{terb:false,sign:false,stamp:false,idisc:false,accent:'#1f2937'}};
  t.fields.forEach(f=>d.x[f.k]=f.chk?false:'');
  for(const k of ['staff','pay','paid','note','footer','ship'])if(sm[k]!==undefined)d[k]=sm[k];
  for(const k of ['s','c','x','tax','fee','disc','opt'])if(sm[k])Object.assign(d[k],sm[k]);
@@ -765,15 +934,15 @@ const autoNo=d=>TPL[d.tpl].no(dateOf(d),seq(d.tpl),d);
 let saveT=0;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Penyimpanan browser penuh. Kecilkan atau hapus logo.')}syncUI()},250);logLater()}
 
-function calc(d){const t=TPL[d.tpl];
- const lines=d.items.filter(i=>(i.n||'').trim()||+i.p).map(i=>{const q=+i.q||0,p=+i.p||0,dc=d.opt.idisc?(+i.d||0):0,gross=Math.round(q*p),dAmt=Math.round(gross*dc/100);return{n:i.n,u:i.u,q,p,d:dc,gross,dAmt,amt:gross-dAmt}});
+function calc(d){const t=TPL[d.tpl],Z=!!t.amt;
+ const lines=(Z?[{n:d.x.untuk||'',q:1,u:'',p:+d.x.amt||0,d:0}]:d.items).filter(i=>(i.n||'').trim()||+i.p).map(i=>{const q=+i.q||0,p=+i.p||0,dc=d.opt.idisc?(+i.d||0):0,gross=Math.round(q*p),dAmt=Math.round(gross*dc/100);return{n:i.n,u:i.u,q,p,d:dc,gross,dAmt,amt:gross-dAmt}});
  const sum=f=>lines.reduce((a,l)=>a+l[f],0);
  const gross=sum('gross'),idisc=sum('dAmt'),sub=gross-idisc,qty=sum('q');
- const discAmt=Math.round(d.disc.t==='pct'?sub*(+d.disc.v||0)/100:(+d.disc.v||0));
- const base=sub-discAmt,feeAmt=Math.round(d.fee.t==='pct'?base*(+d.fee.v||0)/100:(+d.fee.v||0)),ship=Math.round(+d.ship||0);
+ const discAmt=Z?0:Math.round(d.disc.t==='pct'?sub*(+d.disc.v||0)/100:(+d.disc.v||0));
+ const base=sub-discAmt,feeAmt=Z?0:Math.round(d.fee.t==='pct'?base*(+d.fee.v||0)/100:(+d.fee.v||0)),ship=Z?0:Math.round(+d.ship||0);
  const taxable=base+feeAmt;let taxAmt=0,dpp=taxable;
- if(d.tax.on){const r=(+d.tax.pct||0)/100;if(d.tax.incl){dpp=Math.round(taxable/(1+r));taxAmt=taxable-dpp}else taxAmt=Math.round(taxable*r)}
- const total=taxable+(d.tax.on&&!d.tax.incl?taxAmt:0)+ship;
+ if(d.tax.on&&!Z){const r=(+d.tax.pct||0)/100;if(d.tax.incl){dpp=Math.round(taxable/(1+r));taxAmt=taxable-dpp}else taxAmt=Math.round(taxable*r)}
+ const total=taxable+(d.tax.on&&!d.tax.incl&&!Z?taxAmt:0)+ship;
  let paid=0,change=0,rest=0;
  if(t.pm==='cash'){paid=d.paid===''||d.paid==null?total:+d.paid;change=paid-total}else if(t.pm==='dp'){paid=+d.paid||0;rest=total-paid}else paid=total;
  return{lines,gross,idisc,sub,qty,discAmt,feeAmt,ship,taxAmt,dpp,total,paid,change,rest,saved:idisc+discAmt}}
@@ -796,26 +965,24 @@ function F(k,l,o={}){let c;
  else c=`<input data-k="${k}"${o.t?` data-t="${o.t}" inputmode="decimal"`:''}${o.type?` type="${o.type}"`:''}${o.ph?` placeholder="${e(o.ph)}"`:''}${o.type==='datetime-local'?' step="1"':''}>`;
  return `<label class="f${o.w?' w':''}"><span>${l}</span>${c}</label>`}
 const OPTL={idisc:'Diskon per item',terb:'Terbilang',sign:'Kolom tanda tangan',stamp:'Cap LUNAS'};
-function buildEditor(){const d=doc(),t=TPL[d.tpl],L=t.lab;
- ed.innerHTML=`
- <section class="sec"><div class="tplcur"><div class="tc"><small>Template</small><b>${e(t.name)}</b><span>${e(t.desc)}</span></div><button class="btn" data-a="tpl">Ganti</button></div></section>
- <section class="sec"><h3>Toko / penjual<button class="lk" data-a="sample">Isi contoh</button></h3><div class="g2">
-  ${F('s.name',d.tpl==='kuitansi'?'Nama penerima / usaha':'Nama toko',{w:1})}
+function buildEditor(){const d=doc(),t=TPL[d.tpl],L=t.lab,A=!!t.amt;
+ const secToko=`<section class="sec"><h3>${A?'Kepala kwitansi (opsional)':'Toko / penjual'}${A?'':'<button class="lk" data-a="sample">Isi contoh</button>'}</h3><div class="g2">
+  ${F('s.name',d.tpl==='kuitansi'?'Nama penerima / usaha':A?'Nama usaha / instansi penerima':'Nama toko',{w:1,ph:A?'Kosongkan untuk kwitansi pribadi':''})}
   ${F('s.addr','Alamat',{area:1,w:1})}
   ${F('s.phone','Telepon')}${F('s.line',L.sline)}
  </div>
- <div class="logo-box" id="logoBox"></div></section>
- <section class="sec"><h3>Pembeli / pelanggan</h3><div class="g2">
-  ${F('c.name',L.cust,{w:1,ph:'Opsional'})}${F('c.addr','Alamat',{ph:'Opsional'})}${F('c.phone','Telepon / keterangan',{ph:'Opsional'})}
- </div></section>
- <section class="sec"><h3>Transaksi</h3><div class="g2">
-  <label class="f w"><span>Nomor ${d.tpl==='faktur'?'invoice':d.tpl==='kuitansi'?'kuitansi':'nota'}</span><div class="inl"><input data-k="no"><button class="ibtn" data-a="reno" title="Kembali ke nomor otomatis">${svg('re')}</button><label class="chk"><input type="checkbox" data-k="noAuto">Otomatis</label></div></label>
+ ${A?'':'<div class="logo-box" id="logoBox"></div>'}</section>`;
+ const secCust=`<section class="sec"><h3>${A?'Pembayar':'Pembeli / pelanggan'}${A?'<button class="lk" data-a="sample">Isi contoh</button>':''}</h3><div class="g2">
+  ${F('c.name',L.cust,{w:1,ph:A?'Nama orang / instansi yang menyerahkan uang':'Opsional'})}${A?'':F('c.addr','Alamat',{ph:'Opsional'})+F('c.phone','Telepon / keterangan',{ph:'Opsional'})}
+ </div></section>`;
+ const secTrx=`<section class="sec"><h3>${A?'Isi kwitansi':'Transaksi'}</h3><div class="g2">
+  <label class="f w"><span>Nomor ${d.tpl==='faktur'?'invoice':d.tpl==='kuitansi'?'kuitansi':A?'kwitansi':'nota'}</span><div class="inl"><input data-k="no"><button class="ibtn" data-a="reno" title="Kembali ke nomor otomatis">${svg('re')}</button><label class="chk"><input type="checkbox" data-k="noAuto">Otomatis</label></div></label>
   <label class="f w"><span>Tanggal & jam</span><div class="inl"><input type="datetime-local" step="1" data-k="dt"><label class="chk"><input type="checkbox" data-k="dtAuto">Sekarang</label></div></label>
-  ${F('staff',L.staff)}
+  ${A?'':F('staff',L.staff)}
   ${t.pm!=='none'?F('pay','Metode bayar',{sel:PAYS}):''}
-  ${t.fields.map(f=>F('x.'+f.k,f.l,{sel:f.sel,type:f.type,area:f.area,w:f.w,chk:f.chk,t:f.num?'n':''})).join('')}
- </div></section>
- <section class="sec"><h3>Barang / jasa<button class="lk" data-a="clear">Kosongkan</button></h3>
+  ${t.fields.map(f=>F('x.'+f.k,f.l,{sel:f.sel,type:f.type,area:f.area,w:f.w,chk:f.chk,t:f.num?'n':'',ph:f.k==='untuk'?'Contoh: Pelunasan sewa ruko periode Januari 2027':''})+(f.k==='amt'?'<div class="f w kwtb" id="kwTb"></div>':'')+(A&&f.k==='untuk'?F('staff',L.staff,{w:1}):'')).join('')}
+ </div></section>`;
+ const secItems=A?'':`<section class="sec"><h3>Barang / jasa<button class="lk" data-a="clear">Kosongkan</button></h3>
   <div class="its" id="its"></div>
   <button class="btn add" data-a="add">${svg('plus')}Tambah baris</button>
   ${t.hint?`<div class="hint">${e(t.hint)}</div>`:''}
@@ -827,17 +994,21 @@ function buildEditor(){const d=doc(),t=TPL[d.tpl],L=t.lab;
   <div class="row tax"><label class="chk"><input type="checkbox" data-k="tax.on">Pajak</label><input class="l" data-k="tax.label" placeholder="PPN"><input data-k="tax.pct" data-t="n" inputmode="decimal" title="Persen"><select data-k="tax.incl"><option value="1">Termasuk harga</option><option value="0">Ditambahkan</option></select></div>
   ${t.pm!=='none'?`<div class="row"><span>${e(t.pm==='cash'?(L.paid||'Tunai')+' / dibayar':L.paid)}</span><button class="btn sm" data-a="pas">${t.pm==='cash'?'Uang pas':'Lunas'}</button><input data-k="paid" data-t="n" inputmode="decimal" placeholder="${t.pm==='cash'?'Uang pas':'0'}"></div>`:''}
   <div class="sumbox" id="sumbox"></div>
- </section>
- <section class="sec"><h3>Catatan & tampilan</h3><div class="g2">
-  ${F('note','Catatan',{area:1,w:1,ph:'Opsional'})}
-  ${F('footer','Teks penutup',{area:1,w:1,rows:3})}
+ </section>`;
+ const secSig=t.sig?`<section class="sec"><h3>Tanda tangan & cap</h3><div id="sgBox"></div><div class="hint">Tanda tangan dan cap tersimpan bersama ${A?'kwitansi':'kuitansi'} ini dan tetap terpakai untuk nomor berikutnya.</div></section>`:'';
+ const secChk=A?`<section class="sec"><h3>Kelengkapan kwitansi sah</h3><div id="kwChk"></div><div class="hint">Kwitansi sah memuat nomor, nama pembayar, nominal angka dan terbilang yang sama, keperluan, tempat dan tanggal, serta nama dan tanda tangan penerima. Nominal di atas Rp5.000.000 wajib bermeterai Rp10.000 (UU No. 10 Tahun 2020): tempel meterai asli atau pakai e-Meterai resmi.</div></section>`:'';
+ const secLook=`<section class="sec"><h3>${A?'Tampilan':'Catatan & tampilan'}</h3><div class="g2">
+  ${t.colors?`<div class="f w"><span>Warna blanko</span><div class="swc">${Object.entries(KBPAL).map(([k,p])=>`<button type="button" data-a="kc" data-c="${k}" class="${(d.kc||'biru')===k?'on':''}"><i style="background:${p.t}"></i>${p.l}</button>`).join('')}</div></div>`:''}
+  ${A?'':F('note','Catatan',{area:1,w:1,ph:'Opsional'})+F('footer','Teks penutup',{area:1,w:1,rows:3})}
   ${t.papers.length>1?`<label class="f"><span>Kertas</span><select data-k="paper">${t.papers.map(p=>`<option value="${p}">${PAPER[p].l}</option>`).join('')}</select></label>`:`<label class="f"><span>Kertas</span><input value="${PAPER[t.paper].l}" disabled></label>`}
   <label class="f"><span>Ukuran huruf</span><div class="rng"><input type="range" min="0.8" max="1.3" step="0.05" data-k="fs"><b id="fsL"></b></div></label>
   ${t.opts.includes('accent')?`<label class="f"><span>Warna aksen</span><input type="color" data-k="opt.accent" style="padding:2px 4px"></label>`:''}
  </div>
  <div class="opts">${t.opts.filter(o=>OPTL[o]).map(o=>`<label class="chk"><input type="checkbox" data-k="opt.${o}">${OPTL[o]}</label>`).join('')}</div>
  </section>`;
- fillEditor();buildItems();buildLogo();}
+ ed.innerHTML=`<section class="sec"><div class="tplcur"><div class="tc"><small>Template</small><b>${e(t.name)}</b><span>${e(t.desc)}</span></div><button class="btn" data-a="tpl">Ganti</button></div></section>`
+  +(A?secCust+secTrx+secSig+secChk+secLook+secToko:secToko+secCust+secTrx+secItems+secSig+secLook);
+ fillEditor();buildItems();buildLogo();buildSig();kwUI();}
 function fillEditor(){const d=doc();
  ed.querySelectorAll('[data-k]').forEach(el=>{let v=get(d,el.dataset.k);
   if(el.dataset.k==='dt'&&d.dtAuto)v=isoLocal(new Date());
@@ -846,15 +1017,15 @@ function fillEditor(){const d=doc();
   else if(el.dataset.t==='n')el.value=v===''||v==null||(v===0&&el.dataset.k!=='tax.pct')?'':pc(v);
   else el.value=v??''});
  $('#fsL')&&($('#fsL').textContent=Math.round((d.fs||1)*100)+'%')}
-function buildLogo(){const d=doc(),b=$('#logoBox');
+function buildLogo(){const d=doc(),b=$('#logoBox');if(!b)return;
  b.innerHTML=d.logo?`<img src="${d.logo}" alt=""><div class="lt">Tinggi logo <span id="lhL">${d.logoH} mm</span><input type="range" min="6" max="30" step="1" value="${d.logoH}" id="lh"></div><button class="btn sm" data-a="logo">Ganti</button><button class="btn sm ghost" data-a="unlogo">Hapus</button>`
   :`<div class="lt">Tanpa logo. Logo bersifat opsional.</div><button class="btn sm" data-a="logo">Tambah logo</button>`}
 function rowHTML(it,i){const d=doc(),wd=d.opt.idisc;
  return `<div class="it" data-i="${i}"><div class="it1"><span class="ix">${i+1}</span><input data-f="n" list="cat" placeholder="Nama barang / jasa" value="${e(it.n)}" autocomplete="off"><div class="ia"><button data-r="up" title="Naik">${svg('up')}</button><button data-r="dn" title="Turun">${svg('dn')}</button><button data-r="dup" title="Duplikat">${svg('dup')}</button><button data-r="del" class="del" title="Hapus">${svg('del')}</button></div></div>
  <div class="it2${wd?' wd':''}"><label><span>${TPL[d.tpl].qtyL||'Qty'}</span><input data-f="q" inputmode="decimal" value="${it.q===''?'':pc(it.q)}"></label><label><span>Satuan</span><input data-f="u" value="${e(it.u)}" placeholder="pcs"></label><label><span>Harga satuan</span><input data-f="p" data-t="n" inputmode="numeric" value="${+it.p?rp(it.p):''}" placeholder="0"></label>${wd?`<label><span>Disc %</span><input data-f="d" inputmode="decimal" value="${+it.d?pc(it.d):''}" placeholder="0"></label>`:''}<div class="iamt"><span>Jumlah</span><b>${rp(lineAmt(it))}</b></div></div></div>`}
 const lineAmt=it=>{const g=Math.round((+it.q||0)*(+it.p||0));return g-(doc().opt.idisc?Math.round(g*(+it.d||0)/100):0)};
-function buildItems(){const d=doc();if(!d.items.length)d.items.push({n:'',q:1,u:'',p:0,d:0});$('#its').innerHTML=d.items.map(rowHTML).join('')}
-function sumbox(){const d=doc(),t=TPL[d.tpl],k=calc(d);let h='';
+function buildItems(){const d=doc();if(!$('#its'))return;if(!d.items.length)d.items.push({n:'',q:1,u:'',p:0,d:0});$('#its').innerHTML=d.items.map(rowHTML).join('')}
+function sumbox(){const d=doc(),t=TPL[d.tpl],k=calc(d);let h='';if(!$('#sumbox')){$('#mTot').textContent='Rp '+rp(k.total);return}
  const L=[['Subtotal',rp(k.sub)]];if(k.idisc)L.unshift(['Diskon item','-'+rp(k.idisc)]);
  if(k.discAmt)L.push([discL(d),'-'+rp(k.discAmt)]);if(k.feeAmt)L.push([feeL(d),rp(k.feeAmt)]);if(k.ship)L.push(['Ongkos kirim',rp(k.ship)]);
  if(d.tax.on)L.push([taxL(d)+(d.tax.incl?' (termasuk)':''),rp(k.taxAmt)]);
@@ -865,11 +1036,13 @@ function sumbox(){const d=doc(),t=TPL[d.tpl],k=calc(d);let h='';
 
 ed.addEventListener('input',ev=>{const el=ev.target,d=doc();
  if(el.id==='lh'){d.logoH=+el.value;$('#lhL').textContent=el.value+' mm';return changed()}
+ if(el.id==='sgh'||el.id==='cph'){const c=el.id==='sgh'?'sigH':'capH';d[c]=+el.value;$('#'+el.id+'L').textContent=el.value+' mm';return changed()}
  const it=el.closest('.it');
  if(it&&el.dataset.f){const i=+it.dataset.i,f=el.dataset.f;d.items[i][f]=f==='n'||f==='u'?el.value:(el.value.trim()===''?(f==='q'?'':0):num(el.value));it.querySelector('.iamt b').textContent=rp(lineAmt(d.items[i]));return changed()}
  const k=el.dataset.k;if(!k)return;let v;
  if(el.type==='checkbox')v=el.checked;else if(k==='tax.incl')v=el.value==='1';else if(k==='fs')v=+el.value;else if(el.dataset.t==='n')v=el.value.trim()===''?'':num(el.value);else v=el.value;
- set(d,k,v);
+ const pv=get(d,k);set(d,k,v);
+ if(k==='x.amt'&&TPL[d.tpl].amt&&+v>5e6&&!(+pv>5e6)&&!d.x.materai){d.x.materai=true;syncChk('x.materai',true);toast('Nominal di atas Rp5.000.000 · kotak meterai Rp10.000 diaktifkan')}
  if(k==='no')d.noAuto=false,syncChk('noAuto',false);
  if(k==='noAuto'&&v){d.no=autoNo(d);setVal('no',d.no)}
  if(k==='dt')d.dtAuto=false,syncChk('dtAuto',false);
@@ -894,11 +1067,16 @@ ed.addEventListener('click',ev=>{const b=ev.target.closest('[data-a],[data-r]');
  if(a==='tpl')openTpl();
  if(a==='add'){d.items.push({n:'',q:1,u:'',p:0,d:0});buildItems();changed();const l=$('#its').lastElementChild;l.scrollIntoView({block:'nearest'});l.querySelector('input').focus()}
  if(a==='clear'){const old=clone(d.items);d.items=[{n:'',q:1,u:'',p:0,d:0}];buildItems();changed();toast('Daftar barang dikosongkan',()=>{d.items=old;buildItems();changed()})}
- if(a==='sample'){const old=clone(d),keep={logo:d.logo,logoG:d.logoG,logoH:d.logoH};S.docs[S.cur]=Object.assign(fresh(S.cur),keep);buildEditor();changed();toast('Contoh dimuat',()=>{S.docs[S.cur]=old;buildEditor();changed()})}
+ if(a==='sample'){const old=clone(d),keep={logo:d.logo,logoG:d.logoG,logoH:d.logoH,sig:d.sig,sigAR:d.sigAR,sigH:d.sigH,cap:d.cap,capAR:d.capAR,capH:d.capH,kc:d.kc||'biru'};S.docs[S.cur]=Object.assign(fresh(S.cur),keep);buildEditor();changed();toast('Contoh dimuat',()=>{S.docs[S.cur]=old;buildEditor();changed()})}
  if(a==='reno'){d.noAuto=true;d.no=autoNo(d);setVal('no',d.no);syncChk('noAuto',true);changed()}
  if(a==='pas'){d.paid=TPL[d.tpl].pm==='cash'?'':calc(d).total;setVal('paid',d.paid===''?'':rp(d.paid));changed()}
  if(a==='logo')$('#fLogo').click();
- if(a==='unlogo'){d.logo=d.logoG=null;buildLogo();changed()}});
+ if(a==='unlogo'){d.logo=d.logoG=null;buildLogo();changed()}
+ if(a==='kc'){d.kc=b.dataset.c;ed.querySelectorAll('[data-a=kc]').forEach(x=>x.classList.toggle('on',x===b));changed()}
+ if(a==='sig')openSig();
+ if(a==='unsig'){const o=d.sig;d.sig=null;buildSig();changed();toast('Tanda tangan dihapus',()=>{d.sig=o;buildSig();changed()})}
+ if(a==='cap')$('#fCap').click();
+ if(a==='uncap'){const o=d.cap;d.cap=null;buildSig();changed();toast('Cap dihapus',()=>{d.cap=o;buildSig();changed()})}});
 const setVal=(k,v)=>{const el=ed.querySelector(`[data-k="${k}"]`);if(el&&document.activeElement!==el)el.value=v};
 const syncChk=(k,v)=>{const el=ed.querySelector(`[data-k="${k}"]`);if(el)el.checked=v};
 
@@ -915,7 +1093,7 @@ function changed(){save();cancelAnimationFrame(raf);raf=requestAnimationFrame(re
 function render(){const d=doc(),t=TPL[d.tpl],P=PAPER[d.paper]||PAPER[t.paper];
  pvin.innerHTML=renderPaper(d);pvin.classList.toggle('thm',!!P.th);
  if(d.noAuto)setVal('no',d.no);
- sumbox();fit();
+ sumbox();kwUI();fit();
  const k=calc(d);$('#pvMeta').innerHTML=`<b>${e(t.name)}</b> · ${P.l} · ${e(d.no)} · Rp ${rp(k.total)}`}
 function fit(){const p=pvin.firstElementChild;if(!p)return;const w=p.offsetWidth,h=p.offsetHeight,d=doc(),P=PAPER[d.paper];
  const aw=pvs.clientWidth-48;let z=S.zoom==='fit'?Math.min(aw/w,P.th?1.8:1.25):S.zoom;z=Math.max(.2,z);
@@ -949,7 +1127,7 @@ async function libs(pdf){if(!window.html2canvas)await loadJS('https://cdnjs.clou
 async function prep(){const d=doc();stage.innerHTML=renderPaper(d);const p=stage.firstElementChild;
  await document.fonts.ready;await Promise.all([...p.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));return p}
 async function snap(){const d=doc(),P=PAPER[d.paper],p=await prep();
- const cv=await html2canvas(p,{scale:P.th?4:2.6,backgroundColor:'#ffffff',logging:false,useCORS:true,scrollX:0,scrollY:0,windowWidth:document.documentElement.clientWidth});return{cv,p,P,d}}
+ const cv=await html2canvas(p,{scale:P.th||TPL[d.tpl].hi?4:2.6,backgroundColor:'#ffffff',logging:false,useCORS:true,scrollX:0,scrollY:0,windowWidth:document.documentElement.clientWidth});return{cv,p,P,d}}
 const fname=d=>`${TPL[d.tpl].f}-${(d.no||'tanpa-nomor').replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-|-$/g,'')}`;
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function run(fn,label){document.body.classList.add('busy');try{await fn();record()}catch(err){console.error(err);toast((label||'Ekspor')+' gagal: '+(err.message||err))}finally{document.body.classList.remove('busy');stage.innerHTML=''}}
@@ -976,7 +1154,7 @@ $('#mImg').addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');i
 document.addEventListener('keydown',ev=>{if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='p'){ev.preventDefault();doPrint()}});
 
 /* ---------- riwayat & katalog ---------- */
-function record(){const d=doc(),k=calc(d),snapDoc=clone(d);snapDoc.dtAuto=false;snapDoc.dt=isoLocal(dateOf(d));snapDoc.noAuto=false;snapDoc.logo=snapDoc.logoG=null;
+function record(){const d=doc(),k=calc(d),snapDoc=clone(d);snapDoc.dtAuto=false;snapDoc.dt=isoLocal(dateOf(d));snapDoc.noAuto=false;snapDoc.logo=snapDoc.logoG=snapDoc.sig=snapDoc.cap=null;
  S.hist=S.hist.filter(h=>!(h.tpl===d.tpl&&h.no===d.no));S.hist.unshift({tpl:d.tpl,no:d.no,cust:d.c.name,total:k.total,at:Date.now(),doc:snapDoc});S.hist=S.hist.slice(0,60);
  for(const it of d.items){const n=(it.n||'').trim();if(n&&+it.p)S.cat[n.toLowerCase()]={n,p:+it.p,u:it.u||''}}
  const keys=Object.keys(S.cat);if(keys.length>800)keys.slice(0,keys.length-800).forEach(k=>delete S.cat[k]);
@@ -988,7 +1166,7 @@ const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LKEY));return Arr
 var LOG=readLog(),logT=0,touched=false,hTab='auto',syncK='';
 document.addEventListener('input',ev=>{if(ev.target.closest('.ed'))touched=true},true);
 function logLater(){clearTimeout(logT);logT=setTimeout(logSnap,2000)}
-function logSnap(){clearTimeout(logT);const d=doc(),s=clone(d);s.logo=s.logoG=null;const sig=JSON.stringify(s);
+function logSnap(){clearTimeout(logT);const d=doc(),s=clone(d);s.logo=s.logoG=s.sig=s.cap=null;const sig=JSON.stringify(s);
  LOG=readLog();const last=LOG.find(x=>x.tpl===d.tpl);
  if(last?JSON.stringify(last.doc)===sig:!touched)return;
  const now=Date.now(),no=d.no||'',v={tpl:d.tpl,no,cust:d.c.name||'',total:calc(d).total,n:calc(d).lines.length,first:now,at:now,doc:s};
@@ -1022,7 +1200,7 @@ function openHist(){const L=$('#hList'),A=acct(),au=hTab==='auto';LOG=readLog();
    return hd+`<div class="hr"><div><b>${e(h.no)}</b><small>${fd(new Date(h.at),'HH:mi')} · ${e(TPL[h.tpl]?.name||h.tpl)}${h.cust?' · '+e(h.cust):''}</small></div><div class="am">Rp ${rp(h.total)}</div><div class="ac"><button class="btn sm" data-o="${i}">Buka</button><button class="btn sm ghost" data-h="${i}" title="Hapus">${svg('x')}</button></div></div>`}).join('')||'<div class="empty">Belum ada struk yang diunduh atau dicetak.</div>';
  L.innerHTML=html;if(!$('#dHist').open)$('#dHist').showModal()}
 $('#hTabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){hTab=b.dataset.t;openHist()}});
-function putDoc(src,at){const cur=S.docs[src.tpl],d=clone(src);if(cur){d.logo=cur.logo;d.logoG=cur.logoG;d.logoH=cur.logoH}
+function putDoc(src,at){const cur=S.docs[src.tpl],d=clone(src);if(cur){d.logo=cur.logo;d.logoG=cur.logoG;d.logoH=cur.logoH;for(const q of ['sig','sigAR','sigH','cap','capAR','capH'])d[q]=cur[q]}
  if(at){if(d.dtAuto){d.dtAuto=false;d.dt=isoLocal(new Date(at))}if(d.noAuto&&d.no)d.noAuto=false}
  S.docs[src.tpl]=d;S.cur=src.tpl;buildEditor();changed()}
 $('#hList').addEventListener('click',ev=>{const o=ev.target.closest('[data-o]'),h=ev.target.closest('[data-h]');
@@ -1036,8 +1214,92 @@ $('#hClr').onclick=()=>{if(hTab==='auto'){if(!LOG.length)return;const old=LOG;LO
 $('#bHist').onclick=openHist;$('#sSync').onclick=()=>{hTab='auto';openHist()};
 $('#bNew').onclick=()=>{const d=doc(),old=clone(d),oldSeq=seq(d.tpl);
  if(!d.noAuto){const m=String(d.no).match(/(\d+)\D*$/);S.seq[d.tpl]=Math.max(oldSeq,m?+m[1]:0)+1}else S.seq[d.tpl]=oldSeq+1;
- Object.assign(d,{noAuto:true,dtAuto:true,paid:'',note:''});d.c={name:'',addr:'',phone:''};d.items=[{n:'',q:1,u:'',p:0,d:0}];d.disc.v=0;d.ship=0;
+ Object.assign(d,{noAuto:true,dtAuto:true,paid:'',note:''});d.c={name:'',addr:'',phone:''};d.items=[{n:'',q:1,u:'',p:0,d:0}];d.disc.v=0;d.ship=0;if(TPL[d.tpl].amt){d.x.amt='';d.x.untuk=''}
  buildEditor();changed();toast('Struk baru · No. '+d.no,()=>{S.docs[S.cur]=old;S.seq[old.tpl]=oldSeq;buildEditor();changed()})};
+
+/* ---------- kwitansi: kelengkapan & terbilang ---------- */
+function kwUI(){const d=doc(),t=TPL[d.tpl];if(!t.amt)return;const k=calc(d),X=d.x,n=k.total;
+ const tb=$('#kwTb');if(tb)tb.innerHTML=n?`Terbilang: <b># ${e(tbT(n))} #</b>`:'Ketik nominal, terbilang ditulis otomatis.';
+ const el=$('#kwChk');if(!el)return;const big=n>5e6;
+ const L=[[!!d.no,'Nomor kwitansi',d.no||'Isi nomor'],[!!(d.c.name||'').trim(),'Telah terima dari',d.c.name||'Isi nama pembayar'],
+  [n>0,'Nominal angka & terbilang',n?`Rp ${rp(n)},- = ${tbT(n)}`:'Isi jumlah uang'],[!!(X.untuk||'').trim(),'Untuk pembayaran',X.untuk||'Tulis keperluan pembayaran'],
+  [!!(X.kota||'').trim(),'Tempat & tanggal',(X.kota?X.kota+', ':'Isi kota · ')+fd(dateOf(d),'DD MMMM YYYY')],[!!(d.staff||'').trim(),'Nama penerima',d.staff||'Isi nama penanda tangan'],
+  [d.sig?1:'w','Tanda tangan penerima',d.sig?'Sudah dibubuhkan':'Belum ada. Buat di bagian Tanda tangan, atau tanda tangani setelah dicetak'],
+  [big?(X.materai?'w':0):1,'Meterai',big?(X.materai?'Wajib karena nominal di atas Rp5.000.000. Tempel meterai Rp10.000 asli atau e-Meterai resmi di kotak, tanda tangan sebagian mengenai meterai':'Wajib meterai Rp10.000 karena nominal di atas Rp5.000.000. Centang Kotak meterai'):'Tidak wajib (nominal sampai Rp5.000.000)']];
+ const miss=L.filter(a=>!a[0]).length,ok=v=>v===1||v===true;
+ el.innerHTML=`<ul class="ckl">${L.map(([v,l,s])=>`<li class="${ok(v)?'ok':v==='w'?'wn':'no'}"><i>${ok(v)?'✓':v==='w'?'!':'✕'}</i><div>${l}<small>${e(s)}</small></div></li>`).join('')}</ul><div class="cks ${miss?'no':'ok'}">${miss?miss+' hal belum lengkap':'Lengkap · siap dicetak dan ditandatangani'}</div>`}
+
+/* ---------- tanda tangan & cap ---------- */
+function buildSig(){const b=$('#sgBox');if(!b)return;const d=doc();
+ b.innerHTML=(d.sig?`<div class="sgr"><img src="${d.sig}" alt=""><div class="lt"><b>Tanda tangan</b>Tinggi <span id="sghL">${d.sigH||16} mm</span><input type="range" min="8" max="30" step="1" value="${d.sigH||16}" id="sgh"></div><button class="btn sm" data-a="sig">Ganti</button><button class="btn sm ghost" data-a="unsig">Hapus</button></div>`
+  :`<div class="sgr"><div class="lt"><b>Tanda tangan penerima</b>Gambar dengan mouse, jari, atau stylus · ketik nama · unggah foto</div><button class="btn sm pri" data-a="sig">Buat tanda tangan</button></div>`)
+ +(d.cap?`<div class="sgr"><img src="${d.cap}" alt=""><div class="lt"><b>Cap / stempel</b>Tinggi <span id="cphL">${d.capH||22} mm</span><input type="range" min="12" max="40" step="1" value="${d.capH||22}" id="cph"></div><button class="btn sm" data-a="cap">Ganti</button><button class="btn sm ghost" data-a="uncap">Hapus</button></div>`
+  :`<div class="sgr"><div class="lt"><b>Cap / stempel</b>Opsional. Foto cap di kertas putih, latar dihapus otomatis</div><button class="btn sm" data-a="cap">Unggah cap</button></div>`)}
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function trimC(c,pad=6){const g=c.getContext('2d'),a=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=-1,y1=-1;
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(a[(y*c.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(c.width-1,x1+pad);y1=Math.min(c.height-1,y1+pad);
+ const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o}
+function cleanBg(img,ink,M=1100){const sc=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+ const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);const id=g.getImageData(0,0,c.width,c.height),a=id.data,hist=new Uint32Array(256);let op=0;
+ for(let i=0;i<a.length;i+=4)if(a[i+3]>128){hist[Math.min(a[i],a[i+1],a[i+2])]++;op++}
+ if(op>a.length/4*.6){let acc=0,p90=255;for(let v=0;v<256;v++){acc+=hist[v];if(acc>=op*.9){p90=v;break}}
+  const hi=Math.max(70,p90-16),lo=Math.max(0,hi-80),rgb=ink&&hex2rgb(ink);
+  for(let i=0;i<a.length;i+=4){const mn=Math.min(a[i],a[i+1],a[i+2]);let al=mn>=hi?0:mn<=lo?1:(hi-mn)/(hi-lo);
+   if(rgb){a[i]=rgb[0];a[i+1]=rgb[1];a[i+2]=rgb[2]}else if(al>0){const k=Math.min(1,.35+al*.65);a[i]=Math.round(a[i]*k);a[i+1]=Math.round(a[i+1]*k);a[i+2]=Math.round(a[i+2]*k)}
+   a[i+3]=Math.round(al*a[i+3])}
+  g.putImageData(id,0,0)}
+ return trimC(c,6)}
+const readImg=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Berkas gambar tidak bisa dibaca'));i.src=r.result};r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+$('#fCap').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ try{const c=cleanBg(await readImg(f),null,900);if(!c)return toast('Cap tidak terdeteksi pada foto');const d=doc();d.cap=c.toDataURL('image/png');d.capAR=c.width/c.height;buildSig();changed();toast('Cap ditambahkan')}catch(err){toast(err.message)}});
+
+const SGF=['Mrs Saint Delafield','Herr Von Muellerhoff','Allura','Caveat'],INKS=[['#141821','Hitam'],['#1a2c8c','Biru'],['#0b4fa8','Biru terang']];
+const SG={tab:'draw',ink:INKS[1][0],w:2.6,strokes:[],font:0,img:null,upC:null};
+const sgCv=$('#sgCv');let sgCur=null,sgRaf=0;
+const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2,w:(a.w+b.w)/2});
+function sgPaint(ctx,sc,ox=0,oy=0){ctx.save();ctx.setTransform(sc,0,0,sc,-ox*sc,-oy*sc);ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=ctx.fillStyle=SG.ink;
+ for(const {p} of SG.strokes){if(p.length<3){ctx.beginPath();ctx.arc(p[0].x,p[0].y,p[0].w*SG.w/2,0,7);ctx.fill();if(p.length<2)continue}
+  for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],m0=i>1?mid(p[i-2],a):a,m1=i===p.length-1?b:mid(a,b);ctx.beginPath();ctx.moveTo(m0.x,m0.y);ctx.quadraticCurveTo(a.x,a.y,m1.x,m1.y);ctx.lineWidth=(m0.w+m1.w)/2*SG.w;ctx.stroke()}}
+ ctx.restore()}
+function sgRedraw(){cancelAnimationFrame(sgRaf);sgRaf=requestAnimationFrame(()=>{const c=sgCv,g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);if(c.clientWidth)sgPaint(g,c.width/c.clientWidth)})}
+function sgResize(){const r=sgCv.getBoundingClientRect();if(!r.width)return;const dp=Math.max(2,devicePixelRatio||1);sgCv.width=Math.round(r.width*dp);sgCv.height=Math.round(r.height*dp);sgRedraw()}
+function sgPt(ev,last){const r=sgCv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let w;
+ if(ev.pointerType==='pen'&&ev.pressure>0)w=.35+ev.pressure*1.25;
+ else if(!last)w=1;else{const v=Math.hypot(x-last.x,y-last.y)/Math.max(1,ev.timeStamp-last.t);w=Math.max(.42,Math.min(1.3,1.4-v*.5))}
+ if(last)w=last.w*.62+w*.38;return{x,y,w,t:ev.timeStamp}}
+sgCv.addEventListener('pointerdown',ev=>{ev.preventDefault();sgCv.setPointerCapture(ev.pointerId);sgCur={p:[sgPt(ev)]};SG.strokes.push(sgCur);sgRedraw()});
+sgCv.addEventListener('pointermove',ev=>{if(!sgCur)return;const E=ev.getCoalescedEvents?ev.getCoalescedEvents():[ev];
+ for(const e2 of (E.length?E:[ev])){const p=sgCur.p,l=p[p.length-1],q=sgPt(e2,l);if(Math.hypot(q.x-l.x,q.y-l.y)>.7)p.push(q)}sgRedraw()});
+for(const t of ['pointerup','pointercancel','lostpointercapture'])sgCv.addEventListener(t,()=>{sgCur=null});
+function sgFromStrokes(){const P=SG.strokes.flatMap(s=>s.p);if(!P.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const p of P){const r=p.w*SG.w;x0=Math.min(x0,p.x-r);y0=Math.min(y0,p.y-r);x1=Math.max(x1,p.x+r);y1=Math.max(y1,p.y+r)}
+ const pad=3,w=x1-x0+2*pad,h=y1-y0+2*pad,sc=Math.min(5,1600/w,700/h),c=document.createElement('canvas');c.width=Math.ceil(w*sc);c.height=Math.ceil(h*sc);
+ sgPaint(c.getContext('2d'),sc,x0-pad,y0-pad);return c}
+async function sgFromType(){const name=$('#sgName').value.trim();if(!name)return null;const f=SGF[SG.font];try{await document.fonts.load(`120px "${f}"`,name)}catch(_){}
+ const c=document.createElement('canvas'),g=c.getContext('2d'),font=`${f==='Caveat'?600:400} 120px "${f}"`;g.font=font;const w=Math.ceil(g.measureText(name).width);c.width=w+160;c.height=300;
+ const g2=c.getContext('2d');g2.font=font;g2.fillStyle=SG.ink;g2.fillText(name,80,190);return trimC(c,8)}
+function sgUpUI(){const u=$('#sgUp');u.classList.toggle('has',!!SG.upC);
+ u.innerHTML=SG.upC?`<img src="${SG.upC.toDataURL()}" alt="" style="position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain"><button class="btn sm" data-u style="position:absolute;right:10px;top:10px">Ganti foto</button>`
+  :`<b style="color:var(--tx)">Unggah foto tanda tangan</b><div>Tanda tangan dengan tinta gelap di kertas putih, lalu foto lurus dan terang. Latar dihapus otomatis.</div><button class="btn sm pri" data-u>Pilih foto</button>`}
+$('#sgUp').addEventListener('click',ev=>{if(ev.target.closest('[data-u]'))$('#fSig').click()});
+$('#fSig').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ try{SG.img=await readImg(f);SG.upC=cleanBg(SG.img,SG.ink);if(!SG.upC)toast('Tanda tangan tidak terdeteksi pada foto');sgUpUI()}catch(err){toast(err.message)}});
+function sgFonts(){const n=$('#sgName').value.trim()||'Tanda tangan';$('#sgFs').innerHTML=SGF.map((f,i)=>`<button type="button" data-f="${i}" class="${i===SG.font?'on':''}" style="font-family:'${f}';color:${SG.ink}${f==='Caveat'?';font-weight:600':''}">${e(n)}</button>`).join('')}
+$('#sgName').addEventListener('input',sgFonts);
+$('#sgFs').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(b){SG.font=+b.dataset.f;sgFonts()}});
+function sgInks(){$('#sgInk').innerHTML=INKS.map(([c,l])=>`<button type="button" title="${l}" data-ink="${c}" class="${c===SG.ink?'on':''}" style="background:${c}"></button>`).join('')}
+$('#sgInk').addEventListener('click',ev=>{const b=ev.target.closest('[data-ink]');if(!b)return;SG.ink=b.dataset.ink;sgInks();sgRedraw();sgFonts();if(SG.img){SG.upC=cleanBg(SG.img,SG.ink);sgUpUI()}});
+$('#sgW').addEventListener('input',ev=>{SG.w=+ev.target.value;sgRedraw()});
+function sgTab(t){SG.tab=t;$('#sgTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));for(const k of ['draw','type','up'])$('#sgP-'+k).hidden=k!==t;
+ $('#sgW').hidden=$('#sgWl').hidden=t!=='draw';if(t==='draw')requestAnimationFrame(sgResize);if(t==='type'){sgFonts();setTimeout(()=>$('#sgName').focus(),30)}if(t==='up')sgUpUI()}
+$('#sgTabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b)sgTab(b.dataset.t)});
+$('#sgClr').onclick=()=>{if(SG.tab==='draw'){SG.strokes=[];sgRedraw()}else if(SG.tab==='up'){SG.img=SG.upC=null;sgUpUI()}else{$('#sgName').value='';sgFonts()}};
+$('#sgOk').onclick=async()=>{const c=SG.tab==='draw'?sgFromStrokes():SG.tab==='type'?await sgFromType():SG.upC;
+ if(!c)return toast(SG.tab==='type'?'Ketik nama dulu':SG.tab==='up'?'Pilih foto tanda tangan dulu':'Tanda tangan masih kosong');
+ const d=doc();d.sig=c.toDataURL('image/png');d.sigAR=c.width/c.height;$('#dSig').close();buildSig();changed();toast('Tanda tangan dibubuhkan')};
+function openSig(){SG.strokes=[];SG.img=SG.upC=null;$('#sgName').value=doc().staff||'';sgInks();$('#sgW').value=SG.w;$('#dSig').showModal();sgTab('draw')}
+new ResizeObserver(()=>{if($('#dSig').open&&SG.tab==='draw')sgResize()}).observe(sgCv);
 
 /* ---------- toast & mobile ---------- */
 let tT=0;function toast(msg,undo){const t=$('#toast'),a=$('#tAct');$('#tMsg').textContent=msg;a.hidden=!undo;a.textContent='Urungkan';a.onclick=()=>{undo();t.classList.remove('on')};t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)}
